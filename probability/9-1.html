@@ -2058,10 +2058,16 @@ figure.region figcaption {
   padding-right: 0 !important;
 }
 .katex-display.tag-below > .katex > .katex-html > .tag {
-  position: static !important;
-  display: block;
+  display: none !important;
+}
+.math-display > .eq-tag-below {
+  position: sticky;
+  left: 0;
   text-align: right;
-  margin-top: 0.35em;
+  color: var(--ink-muted);
+  font-size: 0.92em;
+  margin-top: 0.2em;
+  width: 100%;
 }
 
 
@@ -3668,8 +3674,15 @@ E(\bar X)=\frac13\left(\frac12+\frac12+\frac12\right)=\boxed{\frac12}.</annotati
         var disp = box.querySelector('.katex-display');
         if (!disp || !disp.querySelector('.katex-html > .tag')) return;
         disp.classList.remove('tag-below');
+        var old = box.querySelector(':scope > .eq-tag-below');
+        if (old) old.remove();
         if (box.scrollWidth > box.clientWidth + 1 || disp.scrollWidth > disp.clientWidth + 1) {
           disp.classList.add('tag-below');
+          var tag = disp.querySelector('.katex-html > .tag');
+          var lab = document.createElement('div');
+          lab.className = 'eq-tag-below';
+          lab.innerHTML = tag.innerHTML;
+          box.appendChild(lab);
         }
       });
     }
