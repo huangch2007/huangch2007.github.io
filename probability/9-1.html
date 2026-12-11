@@ -2052,6 +2052,18 @@ figure.region figcaption {
   }
 }
 
+/* Tag moved below a too-wide equation (set by the fitTags script) */
+.katex-display.tag-below > .katex > .katex-html:has(> .tag) {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.katex-display.tag-below > .katex > .katex-html > .tag {
+  position: static !important;
+  display: block;
+  text-align: right;
+  margin-top: 0.35em;
+}
+
 
 @page {
   size: A4 portrait;
@@ -3646,6 +3658,27 @@ E(\bar X)=\frac13\left(\frac12+\frac12+\frac12\right)=\boxed{\frac12}.</annotati
   }
 })();
 
+  </script>
+  <script>
+  // Wide equations with a tag: when the equation + tag lane does not fit, move the tag below
+  // the equation (right-aligned) instead of letting it be clipped at the box edge.
+  (function () {
+    function fitTags() {
+      document.querySelectorAll('.math-display').forEach(function (box) {
+        var disp = box.querySelector('.katex-display');
+        if (!disp || !disp.querySelector('.katex-html > .tag')) return;
+        disp.classList.remove('tag-below');
+        if (box.scrollWidth > box.clientWidth + 1 || disp.scrollWidth > disp.clientWidth + 1) {
+          disp.classList.add('tag-below');
+        }
+      });
+    }
+    var t;
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fitTags, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTags);
+    window.addEventListener('load', fitTags);
+    fitTags();
+  })();
   </script>
 </body>
 </html>
