@@ -320,6 +320,25 @@ h3:target {
   box-shadow: 0 1px 6px rgba(24, 34, 48, 0.06);
 }
 
+.mobile-topbar-home {
+  flex: 0 0 auto;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 4px 10px;
+  margin-right: 10px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.mobile-topbar-home:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
 .mobile-topbar-title {
   flex: 1 1 auto;
   min-width: 0;
@@ -338,7 +357,6 @@ h3:target {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
   font-family: var(--font-body);
   font-size: 0.86rem;
   font-weight: 600;
@@ -346,18 +364,14 @@ h3:target {
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
   border-radius: 999px;
-  padding: 5px 13px;
+  padding: 5px 14px;
   cursor: pointer;
 }
 
-.mobile-toc-caret {
-  width: 12px;
-  height: 12px;
-  transition: transform 0.18s ease;
-}
-
-.mobile-toc-btn[aria-expanded="true"] .mobile-toc-caret {
-  transform: rotate(180deg);
+.mobile-toc-btn[aria-expanded="true"] {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
 }
 
 .mobile-toc-panel {
@@ -455,14 +469,310 @@ a.external-link {
   text-underline-offset: 3px;
 }
 
-a.external-link::after {
-  content: " ↗";
-  font-size: 0.78em;
-  opacity: 0.72;
-}
-
 a.external-link:hover {
   color: #143f75;
+}
+
+/* ---------- Cross-Page Top & Bottom Navigation ---------- */
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: -18px 0 22px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.86rem;
+}
+
+.site-nav-home {
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 3px 10px;
+  margin-left: -10px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.14s ease;
+}
+
+.site-nav-home:hover {
+  background: var(--accent-soft);
+}
+
+.site-nav-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-nav-step {
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.site-nav-step:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.site-nav-sep {
+  color: var(--rule-strong);
+  user-select: none;
+}
+
+.section-pager {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1.5px solid var(--rule);
+}
+
+.pager-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  text-decoration: none;
+  padding: 11px 14px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.pager-link:hover {
+  border-color: var(--accent-mid);
+  background: var(--accent-soft);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+.pager-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.pager-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1.4;
+}
+
+.pager-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  padding: 10px 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.pager-home:hover {
+  border-color: var(--accent-mid);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ---------- Index Page: Chapter Navigation Grid & Quick Reference ---------- */
+.section-title-en.index-subtitle {
+  font-style: normal;
+  font-size: 1.02rem;
+  color: var(--ink-secondary);
+}
+
+.chapters-nav {
+  margin: 4px 0 34px;
+}
+
+.chapters-nav-heading {
+  margin-top: 6px;
+}
+
+.chapter-group {
+  margin: 0 0 24px;
+}
+
+.chapter-group:last-child {
+  margin-bottom: 0;
+}
+
+.chapter-group-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-bottom: 11px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.chapter-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  background: var(--accent);
+  padding: 2px 9px;
+  border-radius: 4px;
+}
+
+.chapter-name-zh {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+.chapter-name-en {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.sec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.sec-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--rule);
+  text-decoration: none;
+  background: var(--paper);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sec-card.is-ready {
+  border-color: var(--accent-border);
+  background: #fbfcfe;
+}
+
+.sec-card.is-ready:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 2px 10px rgba(36, 71, 110, 0.08);
+}
+
+.sec-card.is-pending {
+  background: var(--surface-subtle);
+  border-color: var(--rule);
+  border-style: dashed;
+  opacity: 0.74;
+  cursor: default;
+}
+
+.sec-card-num {
+  flex: 0 0 auto;
+  min-width: 44px;
+  text-align: center;
+  font-size: 0.96rem;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  line-height: 1.35;
+}
+
+.sec-card.is-ready .sec-card-num {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.sec-card.is-pending .sec-card-num {
+  color: var(--ink-muted);
+  background: #eceff3;
+}
+
+.sec-card-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sec-card-zh {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  line-height: 1.38;
+}
+
+.sec-card.is-pending .sec-card-zh {
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.sec-card-en {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.38;
+}
+
+.sec-card-status {
+  flex: 0 0 auto;
+  align-self: center;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: #e9edf2;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.quick-ref {
+  margin-top: 10px;
+}
+
+.qref-sec-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.qref-full-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 2px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.qref-full-link:hover {
+  background: var(--accent);
+  color: #ffffff;
 }
 
 /* ---------- Section Title Header (from Front Matter) ---------- */
@@ -1161,6 +1471,7 @@ details.fold-box {
 details.fold-box > summary.fold-summary {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
   padding: 10px 16px;
   cursor: pointer;
@@ -1175,16 +1486,20 @@ details.fold-box > summary.fold-summary::-webkit-details-marker {
   display: none;
 }
 
-details.fold-box > summary.fold-summary::before {
-  content: "▸";
-  display: inline-block;
-  font-size: 0.88rem;
-  transition: transform 0.18s ease;
-  opacity: 0.72;
+.fold-state {
+  margin-left: auto;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.78;
 }
 
-details.fold-box[open] > summary.fold-summary::before {
-  transform: rotate(90deg);
+details.fold-box:not([open]) .fold-state::after {
+  content: "展開";
+}
+
+details.fold-box[open] .fold-state::after {
+  content: "收合";
 }
 
 .fold-marker {
@@ -1565,15 +1880,35 @@ figure.region figcaption {
     width: auto;
   }
 
-  .exercise-diff {
-    margin-left: 0;
-  }
-
   .jump-back-btn {
     right: 14px;
     bottom: 16px;
     padding: 8px 15px;
     font-size: 0.88rem;
+  }
+
+  .site-nav {
+    margin: -6px 0 16px;
+    padding-bottom: 10px;
+    font-size: 0.84rem;
+  }
+
+  .section-pager {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 32px;
+  }
+
+  .pager-spacer {
+    display: none;
+  }
+
+  .pager-next {
+    text-align: left;
+  }
+
+  .sec-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1598,7 +1933,9 @@ figure.region figcaption {
 
   .mobile-topbar,
   .toc-sidebar,
-  .jump-back-btn {
+  .jump-back-btn,
+  .site-nav,
+  .section-pager {
     display: none !important;
   }
 
@@ -1721,7 +2058,7 @@ figure.region figcaption {
   margin: 19mm 17mm 19mm 17mm;
   @top-left {
     content: "8.1 兩個隨機變數的聯合分布";
-    font-family: "Avenir Next", "PingFang TC", sans-serif;
+    font-family: "PingFang TC", -apple-system, sans-serif;
     font-size: 7.8pt;
     color: #6c7786;
     border-bottom: 0.5pt solid #d8dfe8;
@@ -1739,8 +2076,7 @@ figure.region figcaption {
   }
   @top-right {
     content: "Chapter 8 · Probability";
-    font-family: "Charter", "Avenir Next", serif;
-    font-style: italic;
+    font-family: "PingFang TC", -apple-system, sans-serif;
     font-size: 7.8pt;
     color: #84909e;
     border-bottom: 0.5pt solid #d8dfe8;
@@ -1751,7 +2087,7 @@ figure.region figcaption {
   }
   @bottom-center {
     content: counter(page) " / " counter(pages);
-    font-family: "Charter", "Avenir Next", serif;
+    font-family: "PingFang TC", -apple-system, sans-serif;
     font-size: 8.4pt;
     color: #6c7786;
     padding-top: 5pt;
@@ -1768,11 +2104,9 @@ figure.region figcaption {
 </head>
 <body>
   <div class="mobile-topbar">
+    <a class="mobile-topbar-home" href="index.html">首頁</a>
     <a class="mobile-topbar-title" href="#top">8.1 兩個隨機變數的聯合分布</a>
-    <button id="mobile-toc-toggle" class="mobile-toc-btn" type="button" aria-expanded="false" aria-controls="mobile-toc-panel">
-      <span>目錄</span>
-      <svg class="mobile-toc-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.2 6 7.8l3.5-3.6"/></svg>
-    </button>
+    <button id="mobile-toc-toggle" class="mobile-toc-btn" type="button" aria-expanded="false" aria-controls="mobile-toc-panel">目錄</button>
     <nav id="mobile-toc-panel" class="mobile-toc-panel" aria-label="本節目錄">
 <ul class="toc-list">
 <li class="toc-item toc-l2"><a href="#part-ajoint-probability-mass-functio" class="toc-link" data-toc-id="part-ajoint-probability-mass-functio"><span class="toc-part-pill">Part A</span>Joint PMF（離散情形）</a></li>
@@ -1843,6 +2177,9 @@ figure.region figcaption {
       </div>
     </aside>
     <main class="book-shell">
+<nav class="site-nav" aria-label="章節導覽">
+  <a class="site-nav-home" href="index.html">機率期末準備</a>
+</nav>
 <header class="section-header" id="top">
   <div class="section-eyebrow"><span>Chapter 8</span><span class="sep">·</span><span>Section 8.1</span><span class="sep">·</span><span>Probability Study Notes</span></div>
   <div class="section-title-row">
@@ -2587,7 +2924,7 @@ E(X^2+Y^2)&amp;=\int_0^1\!\!\int_0^1 (x^2+y^2)\cdot\frac32(x^2+y^2)\,dx\,dy
 </div>
 </div>
 <details class="fold-box fold-hint">
-  <summary class="fold-summary"><span>提示</span></summary>
+  <summary class="fold-summary"><span>提示</span><span class="fold-state" aria-hidden="true"></span></summary>
   <div class="fold-body">
 <p>Support 是對角線 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y=x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> 的<strong>下方</strong>三角形，跟<a href="#ex-b1" class="internal-link">例題 B-1</a> 方向相反。依<a href="#sop" class="internal-link">積分上下限 SOP</a>：求 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>X</mi></msub></mrow><annotation encoding="application/x-tex">f_X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">X</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 時固定 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span>，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span> 從哪裡到哪裡？求 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>Y</mi></msub></mrow><annotation encoding="application/x-tex">f_Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">Y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 時固定 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span>，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> 又從哪裡到哪裡？</p>
 
@@ -2621,7 +2958,7 @@ E(X^2+Y^2)&amp;=\int_0^1\!\!\int_0^1 (x^2+y^2)\cdot\frac32(x^2+y^2)\,dx\,dy
 </div>
 </div>
 <details class="fold-box fold-hint">
-  <summary class="fold-summary"><span>提示</span></summary>
+  <summary class="fold-summary"><span>提示</span><span class="fold-state" aria-hidden="true"></span></summary>
   <div class="fold-body">
 <p>把兩顆骰子寫成有序結果 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a,b)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span></span></span>，36 種等可能。給定 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x,y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose">)</span></span></span></span></span>，解 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">a+b=x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>a</mi><mo>−</mo><mi>b</mi><mi mathvariant="normal">∣</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">|a-b|=y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span>，看有幾組整數解落在 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span> 到 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn></mrow><annotation encoding="application/x-tex">6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span></span> 之間。</p>
 
@@ -2800,7 +3137,7 @@ Find the expected value of the number of floods, in a random year, that cause $7
 </div>
 </div>
 <details class="fold-box fold-hint">
-  <summary class="fold-summary"><span>提示</span></summary>
+  <summary class="fold-summary"><span>提示</span><span class="fold-state" aria-hidden="true"></span></summary>
   <div class="fold-body">
 <p>「損失不超過 $74 million 的次數」用 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span></span> 怎麼表示？先用 <a href="#eq-8-1" class="internal-link">(8.1)</a> 求 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span>（<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo separator="true">,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span> 是整數，且 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≤</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y\le x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span>），再套 <a href="#thm-8-1" class="internal-link">Theorem 8.1</a>，或者直接用<a href="#cor-linearity" class="internal-link">線性性</a>。</p>
 
@@ -2892,7 +3229,7 @@ Find the expected value of the number of floods, in a random year, that cause $7
 </div>
 </div>
 <details class="fold-box fold-hint">
-  <summary class="fold-summary"><span>提示</span></summary>
+  <summary class="fold-summary"><span>提示</span><span class="fold-state" aria-hidden="true"></span></summary>
   <div class="fold-body">
 <p>Support 和<a href="#q1" class="internal-link">考古題 Q1</a> 相同。(c) 先把 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>&lt;</mo><mn>2</mn><mi>Y</mi></mrow><annotation encoding="application/x-tex">X&lt;2Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span></span> 改寫成平面上的條件，再與 support 取交集。比較「固定 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span>」和「固定 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span>」兩種切法，哪一種不用分段？<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X=Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span></span> 是一條線，機率是多少？</p>
 <p><strong>加練：</strong> 求 joint CDF <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(s,t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span> 的完整分段式，再讓 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">t\to\infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord">∞</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">s\to\infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord">∞</span></span></span></span></span> 檢查兩個 marginal CDF。</p>
@@ -2938,7 +3275,7 @@ s^2 &amp; 0&lt;s&lt;1,\ t\ge s\\
 </div>
 </div>
 <details class="fold-box fold-hint">
-  <summary class="fold-summary"><span>提示</span></summary>
+  <summary class="fold-summary"><span>提示</span><span class="fold-state" aria-hidden="true"></span></summary>
   <div class="fold-body">
 <p>先求兩曲線交點與 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span></span> 的面積，均勻取點表示 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>A</mi><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f=1/A(R)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal">A</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mclose">)</span></span></span></span></span>（<a href="#def-8-5" class="internal-link">Definition 8.5</a>）。求 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>Y</mi></msub></mrow><annotation encoding="application/x-tex">f_Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">Y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 時固定 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span>：由 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>≤</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x^2\le y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9501em;vertical-align:-0.136em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span> 與 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≤</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y\le x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span>，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> 的範圍是什麼？</p>
 
@@ -3016,7 +3353,7 @@ if <span class="math-inline"><span class="katex"><span class="katex-mathml"><mat
 </div>
 </div>
 <details class="fold-box fold-hint">
-  <summary class="fold-summary"><span>提示</span></summary>
+  <summary class="fold-summary"><span>提示</span><span class="fold-state" aria-hidden="true"></span></summary>
   <div class="fold-body">
 <p>固定 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> 時 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">y\in[0,1-x]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mclose">]</span></span></span></span></span>。令 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">y=(1-x)u</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mord mathnormal">u</span></span></span></span></span>，把隨 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> 改變的積分區間換成 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">]</span></span></span></span></span>，就會出現 Beta 積分。</p>
 <aside class="callout callout-recall">
@@ -3063,7 +3400,7 @@ if <span class="math-inline"><span class="katex"><span class="katex-mathml"><mat
 </div>
 </div>
 <details class="fold-box fold-hint">
-  <summary class="fold-summary"><span>提示</span></summary>
+  <summary class="fold-summary"><span>提示</span><span class="fold-state" aria-hidden="true"></span></summary>
   <div class="fold-body">
 <p>(a) 外層取 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x\in(0,\infty)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∞</span><span class="mclose">)</span></span></span></span></span>，內層 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span> 從 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span> 到 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span>。(c) 在 support 內畫出 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mn>2</mn><mi>y</mi></mrow><annotation encoding="application/x-tex">x&lt;2y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span> 的區域，也就是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>&gt;</mo><mi>x</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">y&gt;x/2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mord">/2</span></span></span></span></span>；固定 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span> 時，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> 從哪裡到哪裡？(d) 不要去求 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>−</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X-Y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span></span></span></span></span> 的分布，想想<a href="#cor-linearity" class="internal-link">線性性</a>。</p>
 
@@ -3104,7 +3441,7 @@ if <span class="math-inline"><span class="katex"><span class="katex-mathml"><mat
 </div>
 </div>
 <details class="fold-box fold-hint">
-  <summary class="fold-summary"><span>提示</span></summary>
+  <summary class="fold-summary"><span>提示</span><span class="fold-state" aria-hidden="true"></span></summary>
   <div class="fold-body">
 <p>(a) 一個 marginal PDF 在 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span> 上恆等於 3，積分會是多少？(b) 固定 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span> 畫水平線，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> 的範圍是什麼？</p>
 
@@ -3122,11 +3459,14 @@ if <span class="math-inline"><span class="katex"><span class="katex-mathml"><mat
 </details>
 </section>
       </article>
+<nav class="section-pager" aria-label="前後小節切換">
+  <div class="pager-spacer" aria-hidden="true"></div>
+  <a class="pager-home" href="index.html">機率期末準備</a>
+  <div class="pager-spacer" aria-hidden="true"></div>
+</nav>
     </main>
   </div>
-  <button id="jump-back-btn" class="jump-back-btn" type="button" aria-hidden="true" title="返回跳轉前的位置">
-    返回
-  </button>
+  <button id="jump-back-btn" class="jump-back-btn" type="button" aria-hidden="true" title="返回跳轉前的位置">返回</button>
   <script>
 
 (function () {
@@ -3134,6 +3474,15 @@ if <span class="math-inline"><span class="katex"><span class="katex-mathml"><mat
   const mobileTocToggle = document.getElementById('mobile-toc-toggle');
   const mobileTocPanel = document.getElementById('mobile-toc-panel');
   const jumpStack = [];
+
+  function findTargetById(rawId) {
+    if (!rawId) return null;
+    let el = document.getElementById(rawId);
+    if (!el) {
+      try { el = document.getElementById(decodeURIComponent(rawId)); } catch (_) {}
+    }
+    return el;
+  }
 
   function openAncestorDetails(el) {
     let opened = false;
@@ -3179,11 +3528,7 @@ if <span class="math-inline"><span class="katex"><span class="katex-mathml"><mat
   }
 
   function jumpToId(id, { pushHistory = true, recordReturn = true } = {}) {
-    if (!id) return false;
-    let el = document.getElementById(id);
-    if (!el) {
-      try { el = document.getElementById(decodeURIComponent(id)); } catch (_) {}
-    }
+    const el = findTargetById(id);
     if (!el) return false;
 
     const prevY = window.scrollY;
@@ -3216,13 +3561,32 @@ if <span class="math-inline"><span class="katex"><span class="katex-mathml"><mat
     return true;
   }
 
-  // Intercept internal anchor links everywhere (content + TOC)
+  function currentPageFile() {
+    const parts = window.location.pathname.split('/');
+    return parts[parts.length - 1] || 'index.html';
+  }
+
+  // Intercept same-page anchor links (both "#id" and "<current-page>.html#id")
   document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href^="#"]');
+    const link = e.target.closest('a[href]');
     if (!link) return;
     const rawHref = link.getAttribute('href');
     if (!rawHref || rawHref === '#') return;
-    const id = rawHref.slice(1);
+
+    let id = null;
+    if (rawHref.startsWith('#')) {
+      id = rawHref.slice(1);
+    } else {
+      const hashIdx = rawHref.indexOf('#');
+      if (hashIdx > 0 && !/^(?:https?:|mailto:|tel:|//)/i.test(rawHref)) {
+        const filePart = rawHref.slice(0, hashIdx).replace(/^.//, '');
+        if (filePart === currentPageFile()) {
+          id = rawHref.slice(hashIdx + 1);
+        }
+      }
+    }
+
+    if (!id) return;
     if (link.closest('#mobile-toc-panel')) {
       closeMobileToc();
     }
@@ -3231,7 +3595,7 @@ if <span class="math-inline"><span class="katex"><span class="katex-mathml"><mat
     }
   });
 
-  // Floating "↩ 返回" button
+  // Floating "返回" button
   if (backBtn) {
     backBtn.addEventListener('click', () => {
       if (jumpStack.length === 0) return;
@@ -3272,35 +3636,40 @@ if <span class="math-inline"><span class="katex"><span class="katex-mathml"><mat
     }
   });
 
-  // Initial hash navigation (e.g. direct link into a closed <details>)
-  function handleInitialHash() {
+  // Landing on a page with a #hash (same-page or cross-page link like 8-1.html#def-8-2)
+  function handleHashLanding() {
     const hash = window.location.hash.slice(1);
     if (!hash) return;
-    let el = document.getElementById(hash);
-    if (!el) {
-      try { el = document.getElementById(decodeURIComponent(hash)); } catch (_) {}
-    }
+    const el = findTargetById(hash);
     if (!el) return;
-    const opened = openAncestorDetails(el);
+    openAncestorDetails(el);
     const go = () => {
       el.scrollIntoView({ behavior: 'auto', block: 'start' });
       highlightElement(el);
     };
-    if (opened) requestAnimationFrame(() => requestAnimationFrame(go));
-    else go();
+    requestAnimationFrame(() => requestAnimationFrame(go));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        requestAnimationFrame(() => {
+          el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        });
+      });
+    }
   }
+
   window.addEventListener('hashchange', () => {
     const hash = window.location.hash.slice(1);
-    if (hash) {
-      let el = document.getElementById(hash);
-      if (!el) { try { el = document.getElementById(decodeURIComponent(hash)); } catch (_) {} }
-      if (el) {
-        openAncestorDetails(el);
+    if (!hash) return;
+    const el = findTargetById(hash);
+    if (el) {
+      openAncestorDetails(el);
+      requestAnimationFrame(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         highlightElement(el);
-      }
+      });
     }
   });
-  handleInitialHash();
+  handleHashLanding();
 
   // Mobile TOC toggle
   if (mobileTocToggle && mobileTocPanel) {
