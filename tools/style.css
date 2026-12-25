@@ -1,0 +1,29 @@
+:root{--ink:#1d2430;--soft:#5b6472;--line:#d9dde3;--paper:#fff;--accent:#1f5c57;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--ink:#e8eaed;--soft:#a2aab6;--line:#363d48;--paper:#14181e;--accent:#7cc4bb}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-wrap:break-word}
+main{max-width:46rem;margin:0 auto;padding:clamp(2rem,7vw,5rem) 1.25rem 4rem}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1{font-size:clamp(2rem,6vw,2.75rem);line-height:1.2;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1 small{font-size:.5em;font-weight:500;color:var(--soft);margin-left:.5em;letter-spacing:0;white-space:nowrap}
+h2{font-size:1.125rem;margin:0 0 1rem;color:var(--accent)}
+h3{font-size:1rem;margin:0}
+p{margin:.35rem 0 0}
+ul{margin:.35rem 0 0;padding-left:1.2em}
+section{border-top:1px solid var(--line);margin-top:2.25rem;padding-top:1.5rem}
+.headline{font-size:1.125rem;color:var(--soft)}
+.contact{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-top:.75rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin-top:1.25rem}
+.button{display:inline-block;background:var(--accent);color:var(--paper);padding:.45rem 1.1rem;border-radius:.375rem;text-decoration:none;font-weight:600}
+.item+.item{margin-top:1.25rem}
+.row{display:flex;justify-content:space-between;gap:.1rem 1.5rem;flex-wrap:wrap}
+.date{color:var(--soft);font-variant-numeric:tabular-nums}
+.org{color:var(--soft);margin-top:0}
+nav{margin-bottom:2rem}
+@page{size:A4;margin:15mm 16mm}
+@media print{
+:root{--ink:#1d2430;--soft:#555e6b;--line:#cfd4da;--paper:#fff;--accent:#1f5c57;color-scheme:light}
+body{font-size:10pt;line-height:1.5}main{max-width:none;padding:0}
+nav,.actions{display:none}h1{font-size:21pt}.headline{font-size:11pt}h2{font-size:11.5pt;margin-bottom:.5rem;break-after:avoid}h3{font-size:10.5pt}
+section{margin-top:.9rem;padding-top:.7rem}.item+.item{margin-top:.65rem}.item{break-inside:avoid}a{text-decoration:none}}
