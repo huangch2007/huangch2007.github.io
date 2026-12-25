@@ -81,8 +81,9 @@ ${contact(cv)}
 ${cv.summary ? `<p>${esc(cv.summary)}</p>` : ''}
 <div class="actions"><a class="button" href="cv.pdf">${t.pdf}</a>${cvs[other] ? `<a href="/${T[other].path}/">${t.other}</a>` : ''}</div>
 </header>
-${cv.sections.filter(s => s.items?.length).map(s => `<section>
+${cv.sections.filter(s => s.items?.length).map(s => `<section${s.compact ? ' class="compact"' : ''}>
 <h2>${esc(s.title)}</h2>
+${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
 ${s.items.map(item).join('\n')}
 </section>`).join('\n')}`);
   writeFileSync(join(dir, 'index.html'), html);
