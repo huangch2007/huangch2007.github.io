@@ -100,7 +100,7 @@ ${Object.keys(cvs).length ? `<div class="actions"><a class="button" href="/${T[c
 </header>
 <section>
 <h2>專案</h2>
-${entry('/cv-research/', '電腦視覺專案總覽', '這個系列的所有專案，各有介紹和入口。')}
+${entry('/cv-research/', '電腦視覺專案總覽', '六個專案的介紹與入口，包含互動教材、實驗和工具。')}
 </section>
 <section>
 <h2>教材與筆記</h2>
