@@ -1,0 +1,123 @@
+{
+  "name": "Chung-Hsuan Huang",
+  "nameAlt": "黃崇軒",
+  "headline": "Computer Science undergraduate, National Yang Ming Chiao Tung University",
+  "contact": [
+    {
+      "text": "huangch.cs14@nycu.edu.tw",
+      "url": "mailto:huangch.cs14@nycu.edu.tw"
+    },
+    {
+      "text": "huangchunghsuan2007@gmail.com",
+      "url": "mailto:huangchunghsuan2007@gmail.com"
+    },
+    {
+      "text": "www.chhuang.dpdns.org",
+      "url": "https://www.chhuang.dpdns.org/"
+    },
+    {
+      "text": "github.com/huangch2007",
+      "url": "https://github.com/huangch2007"
+    }
+  ],
+  "summary": "I started with competitive programming in junior high school and now work on cluster setup and performance tuning with a university HPC team. I am building a foundation in computer vision, with an interest in computational photography and 3D vision.",
+  "sections": [
+    {
+      "title": "Education",
+      "items": [
+        {
+          "title": "National Yang Ming Chiao Tung University (NYCU)",
+          "org": "Undergraduate, Department of Computer Science, second year",
+          "date": "2025 – 2029 (expected)",
+          "points": [
+            "Relevant coursework, including this semester: Data Structures and Object-Oriented Programming, Introduction to Algorithms, Discrete Mathematics, Probability, Competitive Programming, Digital Circuit Design and Lab, Computer System Administration"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Experience",
+      "items": [
+        {
+          "title": "Member, NYCU SDC HPC Team",
+          "org": "National Yang Ming Chiao Tung University",
+          "date": "Apr 2026 – Present",
+          "points": [
+            "Competed in HiPAC 2026, hosted by NCHC, as part of the five-member Team Bistella, which received the Best Potential Award.",
+            "Set up and operated Slurm scheduling and NFS shared storage, with Prometheus/Grafana dashboards for CPU, GPU, and memory utilization.",
+            "Tuned MPI/OpenMP, NUMA affinity, and HPL parameters on a 112-core CPU node, reaching 5.311 TFLOPS with 8 MPI ranks × 14 threads and passing numerical residual checks.",
+            "Deployed vLLM inference services and integrated and tested EAGLE-3 speculative decoding with a teammate.",
+            "Contributed to HPL performance tuning. Team logs record 740.7 TFLOPS for HPL and 5.3123 PFLOPS for HPL-MxP across 16 GPUs."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Projects",
+      "note": "I set the direction and planning for these projects. Much of the code, experiments, and documentation was produced with AI tools such as Claude Code and Codex.",
+      "items": [
+        {
+          "title": "PhotonLab: white balance for night photos",
+          "url": "https://www.chhuang.dpdns.org/cv-research/photonlab/",
+          "text": "Tests how downscaling affects three classical illuminant estimators. On 680 LEVI night photos, Gray World had the lowest mean error at every scale and barely changed with image size."
+        },
+        {
+          "title": "gs-benchmark: sparse-view 3D Gaussian Splatting",
+          "url": "https://www.chhuang.dpdns.org/gs-benchmark/",
+          "text": "Measures how training photo count affects novel view quality across 72 runs (4 LLFF scenes, 6 view counts, 3 seeds). Going from 3 to 6 photos raised mean PSNR by 5.40 dB."
+        },
+        {
+          "title": "PixelForge: image processing performance",
+          "url": "https://www.chhuang.dpdns.org/pixelforge/",
+          "text": "A C++20 library of six image operations, comparing compiler auto-vectorization, ARM NEON, OpenMP, and CUDA. With data transfer included, the GPU beat the CPU on the same machine in four of the six operations."
+        },
+        {
+          "title": "paper-repro: experiment records for papers",
+          "url": "https://www.chhuang.dpdns.org/paper-repro/",
+          "text": "A Python command-line tool that records versions, parameters, hardware, and file hashes for each run."
+        },
+        {
+          "title": "CV from Zero",
+          "url": "https://www.chhuang.dpdns.org/cv-from-zero/",
+          "text": "A twelve-chapter interactive computer vision tutorial in Chinese, which I also use as my own study material."
+        }
+      ]
+    },
+    {
+      "title": "Awards and Tests",
+      "items": [
+        {
+          "title": "Best Potential Award, HiPAC 2026",
+          "text": "Team award, NCHC"
+        },
+        {
+          "title": "APCS (Advanced Placement Computer Science, Taiwan)",
+          "text": "Concepts: level 5. Implementation: level 4."
+        },
+        {
+          "title": "TOEIC Listening & Reading",
+          "text": "965"
+        }
+      ],
+      "compact": true
+    },
+    {
+      "title": "Skills",
+      "items": [
+        {
+          "title": "Programming",
+          "text": "C/C++. Currently strengthening independent development in Python."
+        },
+        {
+          "title": "Systems and HPC",
+          "text": "Linux, Slurm, NFS, HPL and MPI/OpenMP tuning, NUMA, Prometheus/Grafana, vLLM"
+        },
+        {
+          "title": "Currently learning",
+          "text": "Computer vision, deep learning, PyTorch, CUDA"
+        }
+      ],
+      "compact": true
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "name": "黃崇軒",
+  "nameAlt": "Chung-Hsuan Huang",
+  "headline": "國立陽明交通大學資訊工程學系",
+  "contact": [
+    {
+      "text": "huangch.cs14@nycu.edu.tw",
+      "url": "mailto:huangch.cs14@nycu.edu.tw"
+    },
+    {
+      "text": "huangchunghsuan2007@gmail.com",
+      "url": "mailto:huangchunghsuan2007@gmail.com"
+    },
+    {
+      "text": "www.chhuang.dpdns.org",
+      "url": "https://www.chhuang.dpdns.org/"
+    },
+    {
+      "text": "github.com/huangch2007",
+      "url": "https://github.com/huangch2007"
+    }
+  ],
+  "summary": "國中開始接觸演算法與競技程式，大學加入 HPC 團隊，負責運算環境建置與效能調校。目前正在打電腦視覺與深度學習的基礎，對計算攝影和 3D 視覺特別感興趣。",
+  "sections": [
+    {
+      "title": "學歷",
+      "items": [
+        {
+          "title": "國立陽明交通大學",
+          "org": "資訊工程學系甲組，學士班二年級",
+          "date": "2025 – 2029（預計）",
+          "points": [
+            "相關課程（含本學期）：資料結構與物件導向程式設計、演算法概論、離散數學、機率、競技程式設計、數位電路設計與實驗、計算機系統管理"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "經歷",
+      "items": [
+        {
+          "title": "NYCU SDC HPC Team 隊員",
+          "org": "國立陽明交通大學",
+          "date": "2026 年 4 月 – 現在",
+          "points": [
+            "以五人隊 Team Bistella 參加 2026 年國網中心 HiPAC 競賽，團隊獲最佳潛力獎。",
+            "建置並操作 Slurm 排程與 NFS 共用儲存，用 Prometheus 和 Grafana 顯示 CPU、GPU 與記憶體使用率。",
+            "在 112 核心 CPU 節點上調校 HPL 的 MPI/OpenMP 配置、NUMA affinity 與參數，以 8 個 MPI ranks × 14 個執行緒達到 5.311 TFLOPS，並通過數值殘差檢查。",
+            "部署 vLLM 推論服務，並與隊友共同整合、測試 EAGLE-3 投機解碼。",
+            "參與 HPL 效能調校。團隊在 16 張 GPU 上的紀錄為 HPL 740.7 TFLOPS、HPL-MxP 5.3123 PFLOPS。"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "專案",
+      "note": "以下專案由我提出方向與規劃，程式、實驗和文件大量由 Claude Code、Codex 等 AI 工具協助完成。",
+      "items": [
+        {
+          "title": "PhotonLab：夜間照片的白平衡",
+          "url": "https://www.chhuang.dpdns.org/cv-research/photonlab/",
+          "text": "研究縮小影像後，三種傳統光源估計方法的準確度與 CPU 時間如何變化。以 680 張 LEVI 夜間照片評估，Gray World 在各尺度的平均誤差都最低，也幾乎不受縮放影響。"
+        },
+        {
+          "title": "gs-benchmark：少量視角的 3D Gaussian Splatting",
+          "url": "https://www.chhuang.dpdns.org/gs-benchmark/",
+          "text": "比較訓練照片張數對新視角合成品質與成本的影響，主要實驗為 4 個 LLFF 場景、6 種張數、3 個隨機種子，共 72 次訓練。照片從 3 張增加到 6 張時，平均 PSNR 提高 5.40 dB。"
+        },
+        {
+          "title": "PixelForge：影像處理效能",
+          "url": "https://www.chhuang.dpdns.org/pixelforge/",
+          "text": "C++20 影像處理函式庫，含六種運算，比較編譯器自動向量化、ARM NEON、OpenMP 與 CUDA。GPU 測試把資料傳輸時間計入，六種運算中有四種比同機 CPU 快。"
+        },
+        {
+          "title": "paper-repro：論文實驗紀錄工具",
+          "url": "https://www.chhuang.dpdns.org/paper-repro/",
+          "text": "Python 命令列工具，記錄每次實驗的版本、參數、硬體與檔案雜湊，讓結果可以重跑和核對。"
+        },
+        {
+          "title": "CV 從零開始",
+          "url": "https://www.chhuang.dpdns.org/cv-from-zero/",
+          "text": "十二章電腦視覺互動教學網站，也是我自己的學習教材。"
+        }
+      ]
+    },
+    {
+      "title": "獎項與檢定",
+      "items": [
+        {
+          "title": "HiPAC 2026 最佳潛力獎",
+          "text": "國家高速網路與計算中心，團隊獎"
+        },
+        {
+          "title": "APCS 大學程式設計先修檢測",
+          "text": "觀念題 5 級、實作題 4 級"
+        },
+        {
+          "title": "TOEIC 聽力與閱讀測驗",
+          "text": "965 分"
+        }
+      ],
+      "compact": true
+    },
+    {
+      "title": "技能",
+      "items": [
+        {
+          "title": "程式語言",
+          "text": "C/C++。Python 正在加強獨立開發能力。"
+        },
+        {
+          "title": "系統與 HPC",
+          "text": "Linux、Slurm、NFS、HPL 調校、MPI/OpenMP 執行配置、NUMA、Prometheus/Grafana、vLLM"
+        },
+        {
+          "title": "正在學習",
+          "text": "電腦視覺、深度學習、PyTorch、CUDA"
+        }
+      ],
+      "compact": true
+    }
+  ]
+}

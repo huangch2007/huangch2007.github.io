@@ -1,18 +1,76 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chung-Hsuan Huang</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黃崇軒</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#1d2430;--soft:#5b6472;--line:#d9dde3;--paper:#fff;--accent:#1f5c57;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--ink:#e8eaed;--soft:#a2aab6;--line:#363d48;--paper:#14181e;--accent:#7cc4bb}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-wrap:break-word}
+main{max-width:46rem;margin:0 auto;padding:clamp(2rem,7vw,5rem) 1.25rem 4rem}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1{font-size:clamp(2rem,6vw,2.75rem);line-height:1.2;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1 small{font-size:.5em;font-weight:500;color:var(--soft);margin-left:.5em;letter-spacing:0;white-space:nowrap}
+h2{font-size:1.125rem;margin:0 0 1rem;color:var(--accent)}
+h3{font-size:1rem;margin:0}
+p{margin:.35rem 0 0}
+ul{margin:.35rem 0 0;padding-left:1.2em}
+section{border-top:1px solid var(--line);margin-top:2.25rem;padding-top:1.5rem}
+.headline{font-size:1.125rem;color:var(--soft)}
+.contact{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-top:.75rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin-top:1.25rem}
+.button{display:inline-block;background:var(--accent);color:var(--paper);padding:.45rem 1.1rem;border-radius:.375rem;text-decoration:none;font-weight:600}
+.item+.item{margin-top:1.25rem}
+.row{display:flex;justify-content:space-between;gap:.1rem 1.5rem;flex-wrap:wrap}
+.date{color:var(--soft);font-variant-numeric:tabular-nums}
+.note{color:var(--soft);margin:-.5rem 0 1rem}
+.org{color:var(--soft);margin-top:0}
+.compact .item{display:flex;flex-wrap:wrap;gap:0 .75rem}.compact .item+.item{margin-top:.5rem}.compact p{margin:0}
+.contact+p{margin-top:.75rem}
+nav{margin-bottom:2rem}
+@page{size:A4;margin:11mm 14mm}
+@media print{
+:root{--ink:#1d2430;--soft:#555e6b;--line:#cfd4da;--paper:#fff;--accent:#1f5c57;color-scheme:light}
+body{font-size:9.25pt;line-height:1.35}main{max-width:none;padding:0}
+nav,.actions{display:none}h1{font-size:19pt}.headline{font-size:11pt}h2{font-size:11pt;margin-bottom:.25rem;break-after:avoid}h3{font-size:9.75pt}
+section{margin-top:.5rem;padding-top:.4rem}.item+.item{margin-top:.35rem}p,ul{margin-top:.15rem}.compact .item+.item{margin-top:.15rem}.contact{margin-top:.4rem;gap:0 .9rem;font-size:8.75pt}.contact+p{margin-top:.4rem}.item{break-inside:avoid}.note{margin:0 0 .3rem}a{text-decoration:none}}
+</style>
 </head>
 <body>
-  <a href="https://github.com/huangch2007">GitHub</a>
-  <ul>
-    <li><a href="/cv-research/">電腦視覺專案總覽</a>：六個專案的介紹與入口</li>
-    <li><a href="/cv-research/photonlab/">PhotonLab</a>：夜間照片的白平衡實驗（英文）</li>
-    <li><a href="/cv-research/photonlab/studio/">Night Fruit</a>：合成夜間場景的白平衡比較（英文）</li>
-    <li><a href="/cv-from-zero/">CV 從零開始</a>：電腦視覺零基礎互動教學，十二章</li>
-    <li><a href="/dl-playground/">深度學習互動教材</a>：十五章，從線性代數到 3D Gaussian Splatting</li>
-  </ul>
+<main>
+<header>
+<h1>黃崇軒 <small>Chung-Hsuan Huang</small></h1>
+<p class="headline">國立陽明交通大學資訊工程學系</p>
+<p>國中開始接觸演算法與競技程式，大學加入 HPC 團隊，負責運算環境建置與效能調校。目前正在打電腦視覺與深度學習的基礎，對計算攝影和 3D 視覺特別感興趣。</p>
+<div class="contact"><span><a href="https://github.com/huangch2007">GitHub</a></span></div>
+<div class="actions"><a class="button" href="/cv/">看簡歷</a><a href="/cv/cv.pdf">下載 PDF</a></div>
+</header>
+<section>
+<h2>專案</h2>
+<div class="item">
+<div class="row"><h3><a href="/cv-research/">電腦視覺專案總覽</a></h3></div>
+<p>六個專案的介紹與入口，包含互動教材、實驗和工具。</p>
+</div>
+</section>
+<section>
+<h2>教材與筆記</h2>
+<div class="item">
+<div class="row"><h3><a href="/cv-from-zero/">CV 從零開始</a></h3></div>
+<p>電腦視覺零基礎互動教學，共十二章。</p>
+</div>
+<div class="item">
+<div class="row"><h3><a href="/dl-playground/">深度學習互動教材</a></h3></div>
+<p>共十五章，從線性代數到 3D Gaussian Splatting。</p>
+</div>
+<div class="item">
+<div class="row"><h3><a href="/probability/">機率筆記</a></h3></div>
+<p>機率課第 8 到第 10 章的整理。</p>
+</div>
+</section>
+</main>
 </body>
 </html>
