@@ -1,5 +1,5 @@
-// 用法：node tools/build.mjs [--cv-dir content] [--out .]
-// 讀取 cv.zh.json（必要時加 cv.en.json），產生首頁、簡歷頁和 PDF。
+// 用法：node tools/build.mjs [--home] [--cv-dir content] [--out .]
+// 讀取 cv.zh.json（必要時加 cv.en.json），產生簡歷頁和 PDF。加 --home 才會覆寫首頁。
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -92,7 +92,8 @@ ${s.items.map(item).join('\n')}
 
 const me = cvs.zh ?? cvs.en ?? { name: 'Chung-Hsuan Huang' };
 const entry = (url, title, text) => item({ url, title, text });
-writeFileSync(join(out, 'index.html'), page('zh-Hant', me.name, `<header>
+const withHome = process.argv.includes('--home');
+if (withHome) writeFileSync(join(out, 'index.html'), page('zh-Hant', me.name, `<header>
 ${heading(me)}
 ${me.summary ? `<p>${esc(me.summary)}</p>` : ''}
 <div class="contact"><span>${link('https://github.com/huangch2007', 'GitHub')}</span></div>
@@ -108,4 +109,4 @@ ${entry('/cv-from-zero/', 'CV 從零開始', '電腦視覺零基礎互動教學�
 ${entry('/dl-playground/', '深度學習互動教材', '共十五章，從線性代數到 3D Gaussian Splatting。')}
 ${entry('/probability/', '機率筆記', '機率課第 8 到第 10 章的整理。')}
 </section>`));
-console.log(`完成：首頁${Object.keys(cvs).map(l => `、${T[l].path}/`).join('')}`);
+console.log(`完成：${[...(withHome ? ['首頁'] : []), ...Object.keys(cvs).map(l => `${T[l].path}/`)].join('、')}`);
