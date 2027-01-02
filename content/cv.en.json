@@ -58,7 +58,7 @@
       "items": [
         {
           "title": "PhotonLab: white balance for night photos",
-          "url": "https://www.chhuang.dpdns.org/cv-research/photonlab/",
+          "url": "https://www.chhuang.dpdns.org/photon-lab/photonlab/",
           "text": "Tests how downscaling affects three classical illuminant estimators. On 680 LEVI night photos, Gray World had the lowest mean error at every scale and barely changed with image size."
         },
         {

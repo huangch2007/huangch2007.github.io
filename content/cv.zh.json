@@ -58,7 +58,7 @@
       "items": [
         {
           "title": "PhotonLab：夜間照片的白平衡",
-          "url": "https://www.chhuang.dpdns.org/cv-research/photonlab/",
+          "url": "https://www.chhuang.dpdns.org/photon-lab/photonlab/",
           "text": "研究縮小影像後，三種傳統光源估計方法的準確度與 CPU 時間如何變化。以 680 張 LEVI 夜間照片評估，Gray World 在各尺度的平均誤差都最低，也幾乎不受縮放影響。"
         },
         {

@@ -1,6 +1,6 @@
 # huangch2007.github.io
 
-個人網站。`probability/` 是機率筆記，`photonlab/` 是舊網址的轉址頁。
+個人網站。`probability/` 是機率筆記，`photonlab/` 和 `cv-research/` 是舊網址的轉址頁。
 
 簡歷內容放在 `content/cv.zh.json`，英文版可另加 `content/cv.en.json`。改完內容後執行：
 
